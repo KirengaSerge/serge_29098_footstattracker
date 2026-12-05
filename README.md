@@ -41,3 +41,13 @@ Kaggle. (2025). European Soccer Database: Match events, player stats, and attrib
 Oracle Corporation. (2026). Oracle Database PL/SQL Language Reference, Release 23c. Oracle Documentation.
 Reilly, T. (2005). Science and football: evaluation of match data. Journal of Sports Sciences, 23(6), 633–643.
 World Bank. (2025). Data governance and educational data sharing frameworks. World Bank Open Data.
+
+ # Phase I – Business Process Modeling
+ # Brief description:
+ The business process I chose is the one for my project which is injury prevention and football performance management.
+In this process, I will aim that it evaluates the physical fitness of players in it, calculate injury risk percentages & establish a transparent, auditable communication loop between the coaching staff, medical department, and performance analysts to protect player workload and improve player performance.
+The main actors & their responsibilities in this business process include:
+-Head Coach / Technical Staff: Initiates the squad selection process, proposes the match-day lineup, reviews player risk warnings, and submits alternative players if a selection is blocked.
+-Performance Analyst: Compiles post-match physical telemetry (minutes played, distance covered, high-intensity sprints) and triggers workload updates in the system.   
+-Team Doctor: Conducts physical assessments, logs active injuries and recovery timelines, and approves or denies medical clearance for borderline players.  
+-Oracle Database & PL/SQL Engine: Executes fn_calculate_injury_risk, enforces business rules via triggers (blocking injured players), stores validated match lineups, and writes security events to AUDIT_LOG.
