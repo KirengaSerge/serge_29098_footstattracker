@@ -12,22 +12,21 @@ CREATE OR REPLACE FUNCTION fn_is_restricted_day (
     p_out_reason    OUT VARCHAR2
 ) RETURN VARCHAR2 IS
     v_eff_date         DATE := TRUNC(NVL(p_in_check_date, SYSDATE));
-    v_day_iso          VARCHAR2(1);
+    v_day_num          NUMBER;
     v_next_month_start DATE := TRUNC(ADD_MONTHS(v_eff_date, 1), 'MM');
     v_next_month_end   DATE := LAST_DAY(ADD_MONTHS(v_eff_date, 1));
     v_holiday_cnt      NUMBER := 0;
     v_holiday_name     holidays.holiday_name%TYPE;
 BEGIN
-    -- ISO day of week: 1 = Monday .. 5 = Friday, 6 = Saturday, 7 = Sunday (NLS-independent)
-    v_day_iso := TO_CHAR(v_eff_date, 'FMID', 'NLS_DATE_LANGUAGE=AMERICAN');
+    -- ISO day number: 1 = Monday .. 5 = Friday, 6 = Saturday, 7 = Sunday (independent of NLS_TERRITORY)
+    v_day_num := (v_eff_date - TRUNC(v_eff_date, 'IW')) + 1;
 
-    IF v_day_iso IN ('1', '2', '3', '4', '5') THEN
-        p_out_reason := 'DML blocked: ' || TO_CHAR(v_eff_date, 'Day', 'NLS_DATE_LANGUAGE=AMERICAN') || ' is a weekday (Mon-Fri).';
+    IF v_day_num BETWEEN 1 AND 5 THEN
+        p_out_reason := 'DML blocked: ' || TRIM(TO_CHAR(v_eff_date, 'Day', 'NLS_DATE_LANGUAGE=AMERICAN')) || ' is a weekday (Mon-Fri).';
         RETURN 'Y';
     END IF;
 
     -- Check if v_eff_date matches an active holiday in the upcoming calendar month
-    -- ADD_MONTHS + LAST_DAY handles month-end and Dec -> Jan year rollover cleanly
     SELECT COUNT(*)
     INTO v_holiday_cnt
     FROM holidays
