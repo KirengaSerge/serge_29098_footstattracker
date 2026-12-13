@@ -1,0 +1,182 @@
+
+TKPROF: Release 23.0.0.0.0 - Development on Sun Dec 13 02:24:17 2026
+
+Copyright (c) 1982, 2026, Oracle and/or its affiliates.  All rights reserved.
+
+Trace file: C:\APP\SERGE\PRODUCT\diag\rdbms\free\free\trace\free_ora_14596_TX2_WORKLOAD_JOIN.trc
+Trace file version:
+   Version 23.26.3.0.0
+   Build label:    RDBMS_23.26.3.0.0DBRU_WINDOWS.X64_260704
+Sort options: prsela  exeela  fchela  
+********************************************************************************
+count    = number of times OCI procedure was executed
+cpu      = cpu time in seconds executing 
+elapsed  = elapsed time in seconds executing
+disk     = number of physical reads of buffers from disk
+query    = number of buffers gotten for consistent read
+current  = number of buffers gotten in current mode (usually for update)
+rows     = number of rows processed by the fetch or execute call
+********************************************************************************
+
+SQL ID: cpv6a4a5myfav Plan Hash: 3286171019
+
+SELECT t.team_name, COUNT(*) AS stat_rows, SUM(s.minutes_played) AS total_mins
+FROM player_match_stats s
+JOIN players p ON s.player_id = p.player_id
+JOIN teams t ON p.team_id = t.team_id
+GROUP BY t.team_name
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        3      0.04       0.04         20         79         10           0
+Execute      3      0.00       0.00          0          0          0           0
+Fetch        3      0.00       0.00          0         48          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        9      0.04       0.05         20        127         10           0
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 135  
+Number of plan statistics captured: 3
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         0          0          0  HASH GROUP BY (cr=16 pr=0 pw=0 time=205 us starts=1 direct read=0 direct write=0 cost=8 size=51 card=1)
+         0          0          0   NESTED LOOPS  (cr=16 pr=0 pw=0 time=143 us starts=1 direct read=0 direct write=0 cost=7 size=51 card=1)
+         0          0          0    NESTED LOOPS  (cr=16 pr=0 pw=0 time=139 us starts=1 direct read=0 direct write=0 cost=7 size=51 card=1)
+         0          0          0     NESTED LOOPS  (cr=16 pr=0 pw=0 time=138 us starts=1 direct read=0 direct write=0 cost=6 size=33 card=1)
+         0          0          0      TABLE ACCESS FULL PLAYER_MATCH_STATS (cr=16 pr=0 pw=0 time=136 us starts=1 direct read=0 direct write=0 cost=5 size=26 card=1)
+         0          0          0      TABLE ACCESS BY INDEX ROWID PLAYERS (cr=0 pr=0 pw=0 time=0 us starts=0 direct read=0 direct write=0 cost=1 size=7 card=1)
+         0          0          0       INDEX UNIQUE SCAN PK_PLAYERS (cr=0 pr=0 pw=0 time=0 us starts=0 direct read=0 direct write=0 cost=0 size=0 card=1)(object id 73734)
+         0          0          0     INDEX UNIQUE SCAN PK_TEAMS (cr=0 pr=0 pw=0 time=0 us starts=0 direct read=0 direct write=0 cost=0 size=0 card=1)(object id 73733)
+         0          0          0    TABLE ACCESS BY INDEX ROWID TEAMS (cr=0 pr=0 pw=0 time=0 us starts=0 direct read=0 direct write=0 cost=1 size=18 card=1)
+
+********************************************************************************
+
+SQL ID: 6b1txf654rr02 Plan Hash: 2857580535
+
+SELECT /* OPT_DYN_SAMP */ /*+ ALL_ROWS IGNORE_WHERE_CLAUSE 
+  RESULT_CACHE(SNAPSHOT=3600) opt_param('parallel_execution_enabled', 'false')
+   NO_PARALLEL(SAMPLESUB) NO_PARALLEL_INDEX(SAMPLESUB) NO_SQL_TUNE */ 
+  NVL(SUM(C1),0), NVL(SUM(C2),0) 
+FROM
+ (SELECT /*+ NO_PARALLEL("S") FULL("S") NO_PARALLEL_INDEX("S") */ 1 AS C1, 1 
+  AS C2 FROM "SERGE_ADMIN"."PLAYER_MATCH_STATS" "S") SAMPLESUB
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        2      0.00       0.00          0          0          0           0
+Execute      2      0.00       0.00          0          0          0           0
+Fetch        2      0.00       0.00          0         16          0           2
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        6      0.00       0.00          0         16          0           2
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 135     (recursive depth: 1)
+Number of plan statistics captured: 2
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  RESULT CACHE  0a4w94c72gfd49qpsmkpxubuc1 (cr=8 pr=0 pw=0 time=382 us starts=1 direct read=0 direct write=0)
+         1          0          1   SORT AGGREGATE (cr=8 pr=0 pw=0 time=55 us starts=1 direct read=0 direct write=0)
+         0          0          0    TABLE ACCESS FULL PLAYER_MATCH_STATS (cr=8 pr=0 pw=0 time=48 us starts=1 direct read=0 direct write=0 cost=5 size=0 card=1062)
+
+********************************************************************************
+
+SQL ID: 4xcvqtdqvy66r Plan Hash: 4185173285
+
+SELECT /* OPT_DYN_SAMP */ /*+ ALL_ROWS IGNORE_WHERE_CLAUSE 
+  RESULT_CACHE(SNAPSHOT=3600) opt_param('parallel_execution_enabled', 'false')
+   NO_PARALLEL(SAMPLESUB) NO_PARALLEL_INDEX(SAMPLESUB) NO_SQL_TUNE */ 
+  NVL(SUM(C1),0), NVL(SUM(C2),0), COUNT(DISTINCT C3), NVL(SUM(CASE WHEN C3 IS 
+  NULL THEN 1 ELSE 0 END),0) 
+FROM
+ (SELECT /*+ NO_PARALLEL("S") FULL("S") NO_PARALLEL_INDEX("S") */ 1 AS C1, 1 
+  AS C2, "S"."PLAYER_ID" AS C3 FROM "SERGE_ADMIN"."PLAYER_MATCH_STATS" "S") 
+  SAMPLESUB
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        6      0.00       0.00          0          0          0           0
+Execute      6      0.00       0.00          0          0          0           0
+Fetch        6      0.00       0.00         13         16          0           6
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       18      0.00       0.00         13         16          0           6
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 135     (recursive depth: 1)
+Number of plan statistics captured: 3
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  RESULT CACHE  48k5s9nnkn4qwaxn99sf0ym8bh (cr=5 pr=4 pw=0 time=624 us starts=1 direct read=0 direct write=0)
+         1          0          1   SORT GROUP BY (cr=5 pr=4 pw=0 time=348 us starts=1 direct read=0 direct write=0)
+         0          0          0    TABLE ACCESS FULL PLAYER_MATCH_STATS (cr=5 pr=4 pw=0 time=340 us starts=1 direct read=0 direct write=0 cost=5 size=13806 card=1062)
+
+********************************************************************************
+
+SQL ID: 0pgs023t72bmb Plan Hash: 0
+
+ALTER SESSION SET SQL_TRACE = FALSE
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          0          0           0
+
+Misses in library cache during parse: 0
+Parsing user id: 135  
+
+
+
+********************************************************************************
+
+OVERALL TOTALS FOR ALL NON-RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        4      0.04       0.04         20         79         10           0
+Execute      4      0.00       0.00          0          0          0           0
+Fetch        3      0.00       0.00          0         48          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       11      0.04       0.05         20        127         10           0
+
+Misses in library cache during parse: 1
+
+
+OVERALL TOTALS FOR ALL RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse       15      0.00       0.00          0          0          0           0
+Execute     17      0.00       0.00          0          0          8           2
+Fetch       15      0.00       0.00         13         46          0          15
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       47      0.01       0.01         13         46          8          17
+
+Misses in library cache during parse: 2
+
+    9  user  SQL statements in session.
+    2  internal SQL statements in session.
+   11  SQL statements in session.
+********************************************************************************
+Trace file: C:\APP\SERGE\PRODUCT\diag\rdbms\free\free\trace\free_ora_14596_TX2_WORKLOAD_JOIN.trc
+Trace file compatibility: 12.2.0.0
+Sort options: prsela  exeela  fchela  
+       3  sessions in tracefile.
+      22  user  SQL statements in trace file.
+       6  internal SQL statements in trace file.
+      11  SQL statements in trace file.
+       6  unique SQL statements in trace file.
+     343  lines in trace file.
+    1775  elapsed seconds in trace file.
+
+

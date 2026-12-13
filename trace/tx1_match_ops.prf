@@ -1,0 +1,109 @@
+
+TKPROF: Release 23.0.0.0.0 - Development on Sun Dec 13 02:21:44 2026
+
+Copyright (c) 1982, 2026, Oracle and/or its affiliates.  All rights reserved.
+
+Trace file: C:\APP\SERGE\PRODUCT\diag\rdbms\free\free\trace\free_ora_14596_TX1_MATCH_OPS.trc
+Trace file version:
+   Version 23.26.3.0.0
+   Build label:    RDBMS_23.26.3.0.0DBRU_WINDOWS.X64_260704
+Sort options: prsela  exeela  fchela  
+********************************************************************************
+count    = number of times OCI procedure was executed
+cpu      = cpu time in seconds executing 
+elapsed  = elapsed time in seconds executing
+disk     = number of physical reads of buffers from disk
+query    = number of buffers gotten for consistent read
+current  = number of buffers gotten in current mode (usually for update)
+rows     = number of rows processed by the fetch or execute call
+********************************************************************************
+
+SQL ID: gg25t4nc58zwp Plan Hash: 3665610254
+
+SELECT match_id, home_score, away_score 
+FROM
+ matches WHERE ROWNUM <= 5
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        3      0.02       0.01          3         26          0           0
+Execute      3      0.00       0.00          0          0          0           0
+Fetch        3      0.00       0.00          6          6          0          15
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        9      0.02       0.02          9         32          0          15
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 135  
+Number of plan statistics captured: 3
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         5          5          5  COUNT STOPKEY (cr=2 pr=2 pw=0 time=386 us starts=1 direct read=0 direct write=0)
+         5          5          5   TABLE ACCESS FULL MATCHES (cr=2 pr=2 pw=0 time=372 us starts=1 direct read=0 direct write=0 cost=2 size=50 card=5)
+
+********************************************************************************
+
+SQL ID: 0pgs023t72bmb Plan Hash: 0
+
+ALTER SESSION SET SQL_TRACE = FALSE
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        3      0.00       0.00          0          0          0           0
+Execute      3      0.00       0.01          0          0          0           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        6      0.00       0.01          0          0          0           0
+
+Misses in library cache during parse: 0
+Parsing user id: 135  
+
+
+
+********************************************************************************
+
+OVERALL TOTALS FOR ALL NON-RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        6      0.02       0.01          3         26          0           0
+Execute      6      0.00       0.01          0          0          0           0
+Fetch        3      0.00       0.00          6          6          0          15
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       15      0.02       0.03          9         32          0          15
+
+Misses in library cache during parse: 1
+
+
+OVERALL TOTALS FOR ALL RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        3      0.00       0.00          0          0          0           0
+Execute     11      0.01       0.00          0          0          0           0
+Fetch       11      0.00       0.00          3         26          0          17
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       25      0.01       0.01          3         26          0          17
+
+Misses in library cache during parse: 2
+Misses in library cache during execute: 2
+
+    5  user  SQL statements in session.
+    6  internal SQL statements in session.
+   11  SQL statements in session.
+********************************************************************************
+Trace file: C:\APP\SERGE\PRODUCT\diag\rdbms\free\free\trace\free_ora_14596_TX1_MATCH_OPS.trc
+Trace file compatibility: 12.2.0.0
+Sort options: prsela  exeela  fchela  
+       3  sessions in tracefile.
+      10  user  SQL statements in trace file.
+      18  internal SQL statements in trace file.
+      11  SQL statements in trace file.
+       7  unique SQL statements in trace file.
+     224  lines in trace file.
+    1541  elapsed seconds in trace file.
+
+
