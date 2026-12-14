@@ -1,6 +1,8 @@
 # Football Match Performance & Player Injury Risk Management
 Names: Kirenga Ngamije Serge
 ID: 29098
+Group: I
+PDB name: i_29098_sergefootstattracker_db
 # Problem Statement: 
 Modern professional and amateur football clubs face challenges in managing player workload, match performance and injury risks. Tight match schedules, poor rotation planning and too much intense sprinting frequently lead to player fatigue and severe muscular injuries. Without a unified database system that helps track player performances and injury tendencies, coaches and medical staff struggle to make proper data backed selection decisions which causes high injury rates and poor match performance.
 # Objectives:
