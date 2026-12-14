@@ -13,6 +13,7 @@ Source: Kaggle
 Dataset URL: https://www.kaggle.com/datasets/hugomathien/soccer
 Data Volume: Over 25,000 match records, 10,000+ player attribute entries, and granular match event metrics.
 Licensing & Privacy: Released under Open Educational License. Contains fully anonymized player performance statistics with no private or sensitive personal identifying information.
+Dataset card link:
 # Innovation Approach
 Option Chosen: Analytics Dashboard (Visual Intelligence & Reporting)
 Tool Used: Power BI connected via Oracle ODBC / Power Query integration.
@@ -38,11 +39,15 @@ Triggers:
 trg_prevent_injured_lineup: Before-insert trigger on match lineup tables that raises an exception (RAISE_APPLICATION_ERROR) if a selected player has an active status in INJURY_RECORDS.
 trg_audit_player_status: Trigger to log changes in player injury statuses to AUDIT_LOG.
 # References (APA)
-Abbott, A. (2023). Workload monitoring and injury prevention in professional football. Journal of Sports Analytics, 9(2), 115–128.
-Kaggle. (2025). European Soccer Database: Match events, player stats, and attributes. Retrieved from https://www.kaggle.com
-Oracle Corporation. (2026). Oracle Database PL/SQL Language Reference, Release 23c. Oracle Documentation.
-Reilly, T. (2005). Science and football: evaluation of match data. Journal of Sports Sciences, 23(6), 633–643.
-World Bank. (2025). Data governance and educational data sharing frameworks. World Bank Open Data.
+- Abbott, A. (2023). Workload monitoring and injury prevention in professional football. Journal of Sports Analytics, 9(2), 115–128.
+- Kaggle. (2025). European Soccer Database: Match events, player stats, and attributes. Retrieved from https://www.kaggle.com
+- Oracle Corporation. (2026). Oracle Database PL/SQL Language Reference, Release 23c. Oracle Documentation.
+- Reilly, T. (2005). Science and football: evaluation of match data. Journal of Sports Sciences, 23(6), 633–643.
+- World Bank. (2025). Data governance and educational data sharing frameworks. World Bank Open Data.
+- Feuerstein, S., & Pribyl, B. (2014). *Oracle PL/SQL programming* (6th ed.). O'Reilly Media.
+- Oracle Corporation. (2025). *Oracle Database PL/SQL language reference (23ai)*. Oracle Help Center. https://docs.oracle.com/en/database/oracle/oracle-database/
+- Oracle Corporation. (2025). *Oracle Database security guide (23ai)*. Oracle Help Center. https://docs.oracle.com/en/database/oracle/oracle-database/
+- python-oracledb Contributors. (2025). *python-oracledb documentation*. Oracle Corporation. https://python-oracledb.readthedocs.io/
 
  # Phase I – Business Process Modeling
  # Brief description:
