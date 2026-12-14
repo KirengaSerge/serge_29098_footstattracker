@@ -70,9 +70,39 @@ ERD image: https://github.com/KirengaSerge/serge_29098_footstattracker/blob/main
 Data dictionary: https://github.com/KirengaSerge/serge_29098_footstattracker/blob/main/docs/design/data_dictionary.md
 # How to run:
 Every SQL script includes the standard project header (`Kirenga Ngamije Serge`, ID `29098`, Group `I`, `footstatTracker`) and targets `I_29098_SERGE_FOOTSTATTRACKER_DB`.
-**Create PDB, Tablespaces & Admin User (Phase III):**
-   - `database/setup/01_create_pdb.sql` — Creates `I_29098_SERGE_FOOTSTATTRACKER_DB` and opens it.
-   - `database/setup/02_create_user.sql` — Creates a PDB user with required quotas and privileges.
-   - `database/setup/03_tablespaces.sql` — Creates tablespaces like `FOOTSTAT_DATA`, `FOOTSTAT_IDX` and temporary tablespaces.
-   - `database/setup/04_archive_log.sql` — Loads the 
-   - `database/setup/05_verify.sql` — Verifies PDB name, tablespaces, table row counts, and constraints.
+**Create PDB, Tablespaces & Admin User:**
+   - `database/setup/01_create_pdb.sql` - Creates `I_29098_SERGE_FOOTSTATTRACKER_DB` and opens it.
+   - `database/setup/02_create_user.sql` - Creates a PDB user with required quotas and privileges.
+   - `database/setup/03_tablespaces.sql` - Creates tablespaces like `FOOTSTAT_DATA`, `FOOTSTAT_IDX` and temporary tablespaces.
+   - `database/setup/04_archive_log.sql` - Loads the archive log which protects the redo data when shut off at CDB level.
+   - `database/setup/05_verify.sql` — Verifies PDB name, tablespaces and table row counts
+   - `database/ddl/01_create_tables.sql`- Creates core 3NF tables (`TEAMS`, `PLAYERS`, `MATCHES`, `MATCH_LINEUPS`, `PLAYER_MATCH_STATS`, `INJURY_RECORDS`).
+**DML and DDL scripts:**
+   - `database/ddl/02_constraints.sql`- Creates table constraints.
+   - `database/ddl/03_indexes.sql` - Creates table indexes.
+   - `database/ddl/04_views.sql` - Creates table views.
+   - `database/dml/05_staging_load.sql` - It prepares for table loads by inputting the raw data inside those tables.
+   - `database/dml/06_clean.sql` - Cleanses the raw values by trimming.
+   - `database/dml/07_load_tables.sql` - It moves verified records into the normalized 3NF schema.
+**Tests:**
+   - `database/tests/08_constraint_tests.sql` - Checks for data to reject in the database according to conditions set.
+   - `database/tests/09_cascade_tests.sql` - Checks what happens to child rows when you delete a parent row.
+   - `database/tests/10_validation.sql` - Checks for the schema and PL/SQL logic and validates it.
+# PL/SQL,Triggers and Security:
+**PL/SQL:**
+- `plsql/functions/` — Workload ratio and injury-risk scoring.
+- `plsql/procedures/` — Match stat ingestion, injury logging, and autonomous audit logger.
+- `plsql/packages/` — Analytics specification and body.
+- `plsql/analytics/` — Window function queries (`RANK()`, `DENSE_RANK()`, rolling `SUM() OVER`, `LAG()`).
+**Triggers:**
+- `plsql/triggers/01_holidays_and_audit_tables.sql` — Creates `HOLIDAYS` and `OPERATION_AUDIT_LOG`.
+- `plsql/triggers/02_fn_is_restricted_day.sql` — ISO weekday (`1..5`) + upcoming-month holiday check.
+- `plsql/triggers/03_audit_helper_and_triggers.sql` — `prc_log_dml_attempt`, simple triggers (`trg_matches_dml_guard`, `trg_injury_records_dml_guard`), and compound trigger (`trg_player_match_stats_cmpd`).
+**Security Controls:** Least-privilege read-only user (`FOOTSTAT_VIEWER`), parameterized queries using Oracle bind variables (`:param`) to neutralize SQL injection, and environment-variable credentials in the innovation app (zero hardcoded passwords).
+# Innovation:
+**Tool Used:** Python 3.11 + Streamlit + oracledb (thin mode) connected live to `I_29098_SERGE_FOOTSTATTRACKER_DB`.
+**What It Does:**
+1. Displays live KPIs (total matches, goals, high-workload players, active injuries) and team/player performance charts from `SERGE_ADMIN` tables.
+2. Provides a Match & Stat Entry form that executes parameterized `INSERT` statements directly against Oracle—demonstrating live how database triggers allow valid weekend entries or block weekday/holiday entries with the exact `ORA-20110` error message.
+3. Provides a Security & Audit Monitor tab displaying real-time `ALLOWED` vs. `DENIED` attempts from `OPERATION_AUDIT_LOG`.
+**Documentation & Source:**
