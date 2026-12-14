@@ -13,7 +13,7 @@ Source: Kaggle
 Dataset URL: https://www.kaggle.com/datasets/hugomathien/soccer
 Data Volume: Over 25,000 match records, 10,000+ player attribute entries, and granular match event metrics.
 Licensing & Privacy: Released under Open Educational License. Contains fully anonymized player performance statistics with no private or sensitive personal identifying information.
-Dataset card link:
+Dataset card link: https://github.com/KirengaSerge/serge_29098_footstattracker/blob/main/data/dataset_card.md
 # Innovation Approach
 Option Chosen: Analytics Dashboard (Visual Intelligence & Reporting)
 Tool Used: Power BI connected via Oracle ODBC / Power Query integration.
