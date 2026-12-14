@@ -5,10 +5,11 @@ Group: I
 Project: footstatTracker
 Purpose: Live Streamlit analytics & governance console connected to I_29098_SERGE_FOOTSTATTRACKER_DB
 """
-import os
 import datetime
-import pandas as pd
+import os
+
 import oracledb
+import pandas as pd
 import streamlit as st
 
 st.set_page_config(page_title="footstatTracker Live Console", layout="wide")
@@ -16,7 +17,7 @@ st.set_page_config(page_title="footstatTracker Live Console", layout="wide")
 
 def get_connection():
     user = os.getenv("ORACLE_USER", "SERGE_ADMIN")
-    password = os.getenv("ORACLE_PASSWORD", "serge")
+    password = os.getenv("ORACLE_PASSWORD", "")
     dsn = os.getenv("ORACLE_DSN", "localhost:1521/I_29098_SERGE_FOOTSTATTRACKER_DB")
     if not password:
         st.error("Set the ORACLE_PASSWORD environment variable before running the app.")
@@ -59,7 +60,8 @@ with tab1:
 
     workload_df = pd.read_sql(
         """
-        SELECT p.full_name AS player_name,
+        SELECT p.first_name || ' ' || p.last_name AS player_name,
+               p.position,
                t.team_name,
                COUNT(s.stat_id) AS appearances,
                NVL(SUM(s.minutes_played), 0) AS total_minutes,
@@ -68,7 +70,7 @@ with tab1:
         FROM players p
         JOIN teams t ON p.team_id = t.team_id
         LEFT JOIN player_match_stats s ON p.player_id = s.player_id
-        GROUP BY p.full_name, t.team_name
+        GROUP BY p.first_name, p.last_name, p.position, t.team_name
         ORDER BY total_minutes DESC
         """,
         conn,
