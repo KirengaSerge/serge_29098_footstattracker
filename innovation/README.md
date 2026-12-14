@@ -3,7 +3,6 @@
 - **Author:** Kirenga Ngamije Serge (ID: `29098`, Group `I`)
 - **Tool & Version:** Python 3.11+, Streamlit (`>=1.35.0`), `python-oracledb` (`>=2.2.0`)
 - **Target Database:** Oracle PDB `I_29098_SERGE_FOOTSTATTRACKER_DB` (`SERGE_ADMIN`)
-- 
 ---
 
 ## 1. Overview & What It Does
