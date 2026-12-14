@@ -17,7 +17,7 @@ st.set_page_config(page_title="footstatTracker Live Console", layout="wide")
 
 def get_connection():
     user = os.getenv("ORACLE_USER", "SERGE_ADMIN")
-    password = os.getenv("ORACLE_PASSWORD", "")
+    password = os.getenv("ORACLE_PASSWORD", "serge")
     dsn = os.getenv("ORACLE_DSN", "localhost:1521/I_29098_SERGE_FOOTSTATTRACKER_DB")
     if not password:
         st.error("Set the ORACLE_PASSWORD environment variable before running the app.")
