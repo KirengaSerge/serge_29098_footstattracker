@@ -105,4 +105,25 @@ Every SQL script includes the standard project header (`Kirenga Ngamije Serge`, 
 1. Displays live KPIs (total matches, goals, high-workload players, active injuries) and team/player performance charts from `SERGE_ADMIN` tables.
 2. Provides a Match & Stat Entry form that executes parameterized `INSERT` statements directly against Oracle—demonstrating live how database triggers allow valid weekend entries or block weekday/holiday entries with the exact `ORA-20110` error message.
 3. Provides a Security & Audit Monitor tab displaying real-time `ALLOWED` vs. `DENIED` attempts from `OPERATION_AUDIT_LOG`.
-**Documentation & Source:**
+**Documentation & Source:**https://github.com/KirengaSerge/serge_29098_footstattracker/blob/main/innovation/README.md
+# Data pipeline:
+**Diagram:**https://github.com/KirengaSerge/serge_29098_footstattracker/blob/main/pipeline/data_pipeline.png
+**Pipeline stages** 
+1. **Stage 1 — Data Source (Phases 0, II):** Raw CSV/SQL football match and player datasets stored in `data/raw/` and documented in `data/dataset_card.md`.
+2. **Stage 2 — Quality Check & Design (Phase II):** Null/duplicate audit, normalization from `UNF → 3NF`, ERD (`erd.png`), and Data Dictionary (`data_dictionary.md`).
+3. **Stage 3 — Database Infrastructure (Phase III):** Oracle PDB `I_29098_SERGE_FOOTSTATTRACKER_DB`, `FOOTSTAT_DATA`/`FOOTSTAT_IDX` tablespaces, and `SERGE_ADMIN` schema.
+4. **Stage 4 — Cleaning & Loading (Phase IV):** Staging tables, cleanse strings/dates and load deduplicated 3NF records.
+5. **Stage 5 — Business Logic & Analytics (Phase V):** PL/SQL functions, procedures, `pkg_footstat_analytics`, cursors, and window functions (`RANK`, rolling `SUM`, `LAG`).
+6. **Stage 6 — Rules, Security & Auditing (Phase VI):** `HOLIDAYS`, `fn_is_restricted_day`, simple & compound triggers, autonomous `OPERATION_AUDIT_LOG`, least privilege, and bind variables.
+7. **Stage 7 — Innovation Layer (Phase VII):** Streamlit + `oracledb` live web interface reading analytics and submitting DML through Oracle's trigger-protected tables.
+8. **Stage 8 — Final Results (Phase VII):** Live KPI dashboards, workload alerts, audit compliance logs, and TKPROF performance reports.
+
+**Challenges & How They Were Solved**
+- **NLS-Dependent Weekday Numbers:** Using `TO_CHAR(dt, 'D')` varies across client `NLS_TERRITORY` settings (Sunday = 1 in US vs. Monday = 1 in ISO regions). Solved by computing ISO day numbers deterministically via `(v_eff_date - TRUNC(v_eff_date, 'IW')) + 1`.
+- **Testing Holiday Rules on a Weekday:** Because `SYSDATE` during Monday testing triggers the weekday check first, `fn_is_restricted_day` was designed with an optional `p_in_check_date` parameter so both weekday and upcoming-month holiday paths can be verified cleanly.
+- **Preserving Denied Audit Records Across Rollbacks:** Standard trigger inserts roll back when `RAISE_APPLICATION_ERROR` fires. Solved by isolating `prc_log_dml_attempt` with `PRAGMA AUTONOMOUS_TRANSACTION`.
+
+**Future Work**
+- Automate nightly injury-risk alert summaries using `DBMS_SCHEDULER`.
+- Add role-based authentication (`COACH_ROLE`, `MEDICAL_ROLE`, `AUDITOR_ROLE`) mapped directly to the Streamlit login screen.
+- Integrate GPS wearable telemetry CSV ingestion directly into the staging pipeline.
