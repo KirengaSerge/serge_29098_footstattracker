@@ -23,7 +23,7 @@ def get_connection():
         st.error("Set the ORACLE_PASSWORD environment variable before running the app.")
         st.stop()
     return oracledb.connect(user=user, password=password, dsn=dsn)
-
+    
 
 st.title("footstatTracker — Live Oracle Analytics & Governance Console")
 
