@@ -16,7 +16,7 @@ Licensing & Privacy: Released under Open Educational License. Contains fully ano
 Dataset card link: https://github.com/KirengaSerge/serge_29098_footstattracker/blob/main/data/dataset_card.md
 # Innovation Approach
 Option Chosen: Analytics Dashboard (Visual Intelligence & Reporting)
-Tool Used: Power BI connected via Oracle ODBC / Power Query integration.
+Tool Used: Streamlit app connected live to the Oracle database 
 Description: An interactive dashboard that connects directly to the live Oracle database. It displays high-level Key Performance Indicators (KPIs) such as average team sprint distance, fixture congestion severity, player fatigue indexes, and real-time red-flag alerts for players whose injury risk score exceeds established safety thresholds.
 # Planned Tables
 TEAMS (Team_ID, Team_Name, Stadium, Coach)
