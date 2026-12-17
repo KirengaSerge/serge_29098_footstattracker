@@ -118,9 +118,9 @@ Every SQL script includes the standard project header (`Kirenga Ngamije Serge`, 
 7. **Stage 7 — Innovation Layer (Phase VII):** Streamlit + `oracledb` live web interface reading analytics and submitting DML through Oracle's trigger-protected tables.
 8. **Stage 8 — Final Results (Phase VII):** Live KPI dashboards, workload alerts, audit compliance logs, and TKPROF performance reports.
 
-**Challenges & How They Were Solved**
+**Challenges**
 - **NLS-Dependent Weekday Numbers:** Using `TO_CHAR(dt, 'D')` varies across client `NLS_TERRITORY` settings (Sunday = 1 in US vs. Monday = 1 in ISO regions). Solved by computing ISO day numbers deterministically via `(v_eff_date - TRUNC(v_eff_date, 'IW')) + 1`.
-- **Testing Holiday Rules on a Weekday:** Because `SYSDATE` during Monday testing triggers the weekday check first, `fn_is_restricted_day` was designed with an optional `p_in_check_date` parameter so both weekday and upcoming-month holiday paths can be verified cleanly.
+- **Testing Holiday Rules on a Weekday:** `SYSDATE` during weekday testing triggers made checking for holiday rules difficult.
 - **Preserving Denied Audit Records Across Rollbacks:** Standard trigger inserts roll back when `RAISE_APPLICATION_ERROR` fires. Solved by isolating `prc_log_dml_attempt` with `PRAGMA AUTONOMOUS_TRANSACTION`.
 
 **Future Work**
